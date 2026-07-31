@@ -1,0 +1,635 @@
+
+:root {
+  --bg-dark: #050811;
+  --surface-dark: rgba(13, 19, 33, 0.7);
+  --primary-neon: #00f2fe;
+  --secondary-neon: #4facfe;
+  --accent-purple: #7f00ff;
+  --accent-pink: #ff007f;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-glow: rgba(0, 242, 254, 0.2);
+  --radius: 16px;
+  --font-main: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  padding-top: 80px;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 65%, rgba(127, 0, 255, 0.08) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 75px;
+  background: rgba(5, 8, 17, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-glow);
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--primary-neon), var(--accent-pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-menu a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-neon), var(--accent-purple));
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px var(--primary-neon);
+}
+
+.nav-menu a:hover {
+  color: var(--primary-neon);
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.hero-section {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  color: var(--primary-neon);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-neon);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary-neon);
+  animation: pulse-aura 2s infinite;
+}
+
+@keyframes pulse-aura {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 242, 254, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--bg-dark), var(--bg-dark)) padding-box,
+              linear-gradient(135deg, var(--primary-neon), var(--accent-purple)) border-box;
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avatar:hover {
+  transform: scale(1.08) rotate(3deg);
+  box-shadow: 0 0 45px rgba(0, 242, 254, 0.6);
+}
+
+.hero-title h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(to right, #ffffff, var(--text-muted));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-meta {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.hero-meta em {
+  font-style: normal;
+  color: var(--primary-neon);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.pim-link {
+  color: var(--secondary-neon);
+  border-bottom: 1px dashed var(--secondary-neon);
+  padding-bottom: 2px;
+}
+
+.pim-link:hover {
+  color: var(--primary-neon);
+  border-bottom-style: solid;
+  text-shadow: 0 0 8px var(--primary-neon);
+}
+
+section {
+  padding: 56px 0;
+}
+
+.section-head h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+  background-clip: text; 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-neon), var(--accent-purple), transparent);
+  background-size: 200% 100%;
+  animation: shimmer-line 4s linear infinite;
+  margin: 0;
+  opacity: 0.6;
+}
+
+@keyframes shimmer-line {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.grid-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+}
+
+.card {
+  background: var(--surface-dark);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transition: left 0.6s ease;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--primary-neon);
+  box-shadow: 0 12px 30px -10px rgba(0, 242, 254, 0.3),
+              0 0 20px rgba(0, 242, 254, 0.1) inset;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.card .date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-neon);
+  margin-top: 12px;
+  display: inline-block;
+}
+
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tag {
+  background: rgba(0, 242, 254, 0.06);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  color: var(--primary-neon);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: var(--primary-neon);
+  color: #000;
+  box-shadow: 0 0 12px var(--primary-neon);
+}
+
+.contact-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.contact-list {
+  padding-left: 24px;
+}
+
+.contact-list li {
+  margin-bottom: 18px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.contact-list li::marker {
+  color: var(--primary-neon);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.contact-list strong {
+  color: var(--text-main);
+  margin-right: 6px;
+}
+
+.at-img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  filter: invert(1) drop-shadow(0 0 3px var(--primary-neon));
+  margin: 0 2px;
+}
+
+@media (max-width: 992px) {
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  body { padding-top: 70px; }
+  
+  .hero-title h1 { font-size: 2rem; }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: rgba(5, 8, 17, 0.95);
+    border-bottom: 1px solid var(--border-glow);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+}
+
+.bg-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.25;
+  animation: float-around 12s ease-in-out infinite alternate;
+}
+
+.p1 {
+  top: 10%;
+  left: 15%;
+  width: 300px;
+  height: 300px;
+  background: var(--primary-neon);
+}
+
+.p2 {
+  bottom: 20%;
+  right: 10%;
+  width: 350px;
+  height: 350px;
+  background: var(--accent-purple);
+  animation-duration: 16s;
+  animation-delay: -3s;
+}
+
+.p3 {
+  top: 60%;
+  left: 50%;
+  width: 250px;
+  height: 250px;
+  background: var(--accent-pink);
+  animation-duration: 14s;
+  animation-delay: -6s;
+}
+
+@keyframes float-around {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.1);
+  }
+  100% {
+    transform: translate(-40px, 50px) scale(0.9);
+  }
+}
+
+
+.cyber-mascot {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  font-size: 3.2rem;
+  z-index: 999;
+  cursor: pointer;
+  padding: 12px;
+  background: rgba(13, 19, 33, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+  animation: mascot-bounce 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.cyber-mascot:hover {
+  transform: scale(1.2) rotate(12deg);
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
+}
+
+@keyframes mascot-bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-8deg);
+  }
+}
+
+.click-sparkle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--primary-neon);
+  box-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--accent-pink);
+  z-index: 9999;
+}
+/* ==========================================================================
+   SPIDER-MAN / SPIDER-VERSE THEME OVERRIDE
+   ========================================================================== */
+:root {
+  --spider-red: #fafafa;
+  --spider-blue: #0077ff;
+  --spider-dark: #0a0e1a;
+  --spider-web-glow: rgba(255, 0, 60, 0.4);
+}
+
+/* 1. เปลี่ยนสีพื้นหลังให้เข้ากับธีม Spider-Verse */
+body {
+  background-color: var(--spider-dark) !important;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(255, 0, 60, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 65%, rgba(0, 119, 255, 0.12) 0%, transparent 40%) !important;
+}
+
+/* 2. เปลี่ยนกรอบการ์ดข้อมูล (Cards) ให้เป็นลายเส้นใยและแสงแดง-น้ำเงิน */
+.card {
+  background: rgba(13, 19, 33, 0.8) !important;
+  border: 1px solid rgba(255, 0, 60, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+/* ใส่ลวดลายใยแมงมุมจางๆ ด้านหลังการ์ด */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, transparent 30%, rgba(255, 0, 60, 0.05) 31%, transparent 32%),
+              repeating-conic-gradient(from 0deg, transparent 0deg 28deg, rgba(255, 0, 60, 0.08) 30deg);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* เอฟเฟกต์ตอน Hover เมาส์ชี้บนการ์ด */
+.card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  border-color: var(--spider-red) !important;
+  box-shadow: 0 0 25px rgba(255, 0, 60, 0.4), 
+              0 0 10px rgba(0, 119, 255, 0.3) inset !important;
+}
+
+/* 3. ปรับสีหัวข้อและข้อความในการ์ด */
+.card h3 {
+  color: #ffffff !important;
+}
+
+.card .date {
+  color: var(--spider-red) !important;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgb(255, 255, 255);
+}
+
+/* 4. ปรับเปลี่ยนเส้น HR และปุ่มต่าง ๆ ให้เป็นสีเรืองแสงแดงสไปดี้ */
+hr {
+  background: linear-gradient(90deg, transparent, var(--spider-red), var(--spider-blue), transparent) !important;
+}
+
+.section-head h2 {
+  background: linear-gradient(90deg, var(--spider-red), var(--spider-blue)) !important;
+  background-clip: text;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.brand {
+  background: linear-gradient(135deg, var(--spider-red), var(--spider-blue)) !important;
+  background-clip: text;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+/* ==========================================================================
+   NEON WHITE SPIDER WEB BACKGROUND (สไตล์ Spider-Verse มิติใหม่)
+   ========================================================================== */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 14, 26, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(12px);
+  overflow: hidden !important;
+}
+
+/* ลายใยแมงมุมสีขาวคมชัดเรืองแสงตรงมุมการ์ด */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 140px;
+  height: 140px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35; /* ปรับความเข้มใยแมงมุมสีขาวตรงนี้ */
+  
+  /* โครงสร้างลายใยแมงมุม SVG สีขาวนีออน */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100,0 L0,0 M100,0 L0,100 M100,0 L50,100 M100,0 L0,50 M100,0 L100,100 M100,0 L25,100 M100,0 L0,25' stroke='%23ffffff' stroke-width='0.8' opacity='0.6'/%3E%3Cpath d='M20,0 Q60,20 100,20 M40,0 Q70,40 100,40 M60,0 Q80,60 100,60 M80,0 Q90,80 100,80' fill='none' stroke='%23ffffff' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top right;
+  
+  /* แสงฟุ้งเรืองแสงสีขาว-ฟ้าอมน้ำเงิน */
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8)) 
+          drop-shadow(0 0 12px rgba(0, 119, 255, 0.5));
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+
+.card:hover::before {
+  opacity: 0.8; /* ใยแมงมุมสว่างชัดขึ้น */
+  transform: scale(1.15) rotate(-3deg); /* ขยายและหมุนเบาๆ เพิ่มความดึ๋ง */
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)) 
+          drop-shadow(0 0 18px rgba(255, 0, 60, 0.8)); /* เปลี่ยนแสงสะท้อนรอบๆ เป็นสีแดงสไปดี้ */
+}
+
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.3), 
+              0 0 15px rgba(255, 255, 255, 0.15) inset !important;
+}
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; 
+  pointer-events: none; 
+}

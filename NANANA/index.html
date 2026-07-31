@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somchai.dev - Cyber Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS สำหรับตัวละครที่เดินตามเมาส์ */
+    #follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      font-size: 35px; /* ขนาดตัวละคร */
+      pointer-events: none; /* ป้องกันไม่ให้ตัวละครบังการคลิกปุ่มต่างๆ */
+      z-index: 9999;
+      will-change: transform;
+    }
+  </style>
+</head>
+
+<body>
+ 
+  <div class="bg-particles">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+  </div>
+
+  <!-- 2. ตัวการ์ตูนมาสคอตลอยดุ๊กดิ๊ก (Cyber Mascot) -->
+  <div class="cyber-mascot" title="Hello Cyber World!">
+    🧸
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-wrapper">
+      <div class="brand">My Resume</div>
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Content Container -->
+  <main class="container">
+    <section class="hero-section" id="about">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Available for projects
+      </div>
+        <div class="profile-header">
+        <img src="nutny.jpeg" alt="Profile Picture" class="avatar">
+ 
+        <div class="hero-title">
+          <h1>นายมูฮำมัดอานัส มะมีเยาะ</h1>
+          <div class="hero-meta">
+            สาขาวิชา: <em>วิศวกรรมเทคโนโลยีดิจิทัลเเละสารสนเทศ</em> | คณะวิศวกรรมศาสตร์และเทคโนโลยี
+          </div>
+          <div class="hero-meta">
+            สถาบันการจัดการปัญญาภิวัฒน์ (<a href="http://pim.ac.th" target="_blank" class="pim-link">http://pim.ac.th</a>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section>
+      <div class="section-head">
+        <h2>เกี่ยวกับฉัน (About Me)</h2>
+      </div>
+      <p style="margin-top: 16px; color: var(--text-muted);">
+        นักศึกษาสาขาวิชาวิศวกรรมเทคโนโลยีดิจิทัลเเละสารสนเทศ ที่สนใจเรื่อง Software Engineering และ Web Development มุ่งมั่นพัฒนาทักษะการเขียนโค้ดและดีไซน์ระบบเพื่อแก้ปัญหาจริง
+      </p>
+    </section>
+
+    <hr>
+
+   <section id="education">
+  <div class="section-head">
+    <h2>การศึกษา (Education)</h2>
+  </div>
+  <div class="grid-layout">
+    
+    <a href="http://pim.ac.th" target="_blank" class="card edu-card-link">
+      <div class="card-link-header">
+        <span class="edu-icon">🎓</span>
+        <span class="external-icon">↗</span>
+      </div>
+      <h3>ปริญญาตรี</h3>
+      <p>สถาบันการจัดการปัญญาภิวัฒน์</p>
+      <span class="date">2568 - ปัจจุบัน</span>
+    </a>
+
+    <a href="https://www.facebook.com/cwnschool/?locale=th_TH" target="_blank" class="card edu-card-link">
+      <div class="card-link-header">
+        <span class="edu-icon">🏫</span>
+        <span class="external-icon">↗</span>
+      </div>
+      <h3>มัธยมศึกษาตอนปลาย</h3>
+      <p>โรงเรียนเจริญวิทยานุสรณ์</p>
+      <span class="date">2564 – 2567</span>
+    </a>
+
+    <a href="https://attarkiah.ac.th/" target="_blank" class="card edu-card-link">
+      <div class="card-link-header">
+        <span class="edu-icon">🕌</span>
+        <span class="external-icon">↗</span>
+      </div>
+      <h3>มัธยมศึกษาตอนต้น</h3>
+      <p>โรงเรียนอัตตัรกียะฮ์อิสลามียะฮ์</p>
+      <span class="date">2561 – 2563</span>
+    </a>
+
+    <a href="https://anubalnara.ac.th/" target="_blank" class="card edu-card-link">
+      <div class="card-link-header">
+        <span class="edu-icon">🎒</span>
+        <span class="external-icon">↗</span>
+      </div>
+      <h3>ประถมศึกษา</h3>
+      <p>โรงเรียนอนุบาลนราธิวาส</p>
+      <span class="date">2555 – 2560</span>
+    </a>
+
+  </div>
+</section>
+
+    <section id="skills">
+      <div class="section-head">
+        <h2>ทักษะความสามารถ (Skills)</h2>
+      </div>
+
+      <div class="grid-layout">
+        <div class="card">
+          <h3>Languages</h3>
+          <p>ภาษาสำหรับการพัฒนา</p>
+          <div class="tag-container">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Java</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Frameworks</h3>
+          <p>เครื่องมือและไลบรารี</p>
+          <div class="tag-container">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Databases</h3>
+          <p>การจัดการข้อมูล</p>
+          <div class="tag-container">
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tools & Design</h3>
+          <p>เครื่องมือทำงาน</p>
+          <div class="tag-container">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Figma</span>
+            <span class="tag">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <h2>ช่องทางการติดต่อ (Contact)</h2>
+      </div>
+
+      <div class="contact-card">
+        <ol class="contact-list">
+          <li>
+            <strong>อีเมลสถาบัน:</strong> 
+            nutnymameeyoh@pim.ac.th
+          </li>
+          <li>
+            <strong>เบอร์โทรศัพท์:</strong> 09X-XXX-XXXX
+          </li>
+          <li>
+            <strong>ที่อยู่:</strong> 85/1 หมู่ 2 ถ.แจ้งวัฒนะ ต.ปากเกร็ด อ.ปากเกร็ด นนทบุรี 11120
+          </li>
+          <li>
+            <strong>GitHub:</strong> github.com/nutny58-dev
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Element ตัวละครที่วิ่งตามเมาส์ (สามารถเปลี่ยนไอคอนตรงนี้ได้) -->
+  <div id="follower">🐱</div>
+
+  <script>
+    // --- 1. Click Sparkle Event ---
+    document.addEventListener('click', (e) => {
+      const sparkleCount = 8;
+      for (let i = 0; i < sparkleCount; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'click-sparkle';
+        document.body.appendChild(sparkle);
+
+        const size = Math.random() * 8 + 6;
+        sparkle.style.width = `${size}px`;
+        sparkle.style.height = `${size}px`;
+        sparkle.style.left = `${e.clientX}px`;
+        sparkle.style.top = `${e.clientY}px`;
+
+        const destinationX = (Math.random() - 0.5) * 120;
+        const destinationY = (Math.random() - 0.5) * 120;
+        
+        const animation = sparkle.animate([
+          {
+            transform: 'translate(-50%, -50%) translate(0, 0) scale(1)',
+            opacity: 1
+          },
+          {
+            transform: `translate(-50%, -50%) translate(${destinationX}px, ${destinationY}px) scale(0)`,
+            opacity: 0
+          }
+        ], {
+          duration: 600 + Math.random() * 200,
+          easing: 'cubic-bezier(0, .9, .57, 1)',
+          fill: 'forwards'
+        });
+
+        animation.onfinish = () => {
+          sparkle.remove();
+        };
+      }
+    });
+
+    // --- 2. Background Canvas Particles ---
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+        this.radius = Math.random() * 2 + 1;
+        this.alpha = Math.random() * 0.5 + 0.3;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 229, 255, ${this.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(0, 229, 255, 0.8)';
+        ctx.fill();
+      }
+    }
+
+    const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 10000);
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function drawLines() {
+      const maxDistance = 120;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < maxDistance) {
+            const opacity = (1 - dist / maxDistance) * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(0, 229, 255, ${opacity})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      drawLines();
+      requestAnimationFrame(animateCanvas);
+    }
+
+    animateCanvas();
+
+    // --- 3. Mouse Follower Effect ---
+    const follower = document.getElementById('follower');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let followerX = mouseX;
+    let followerY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateFollower() {
+      const speed = 0.08; // ความเร็วในการตามเมาส์
+      const dx = mouseX - followerX;
+      const dy = mouseY - followerY;
+
+      followerX += dx * speed;
+      followerY += dy * speed;
+
+      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+      
+      follower.style.transform = `translate3d(${followerX - 18}px, ${followerY - 18}px, 0) rotate(${angle}deg)`;
+
+      requestAnimationFrame(animateFollower);
+    }
+    // เลือกปุ่มและลิงก์ทั้งหมดในหน้าเว็บ
+const interactiveElements = document.querySelectorAll('a, button, .card');
+
+interactiveElements.forEach(el => {
+  // เมื่อเอาเมาส์เข้าใกล้ปุ่ม
+  el.addEventListener('mouseenter', () => {
+    follower.innerText = '👀'; // เปลี่ยนเป็นอีโมจิอื่น
+    follower.style.transform += ' scale(1.5)'; // ขยายขนาด
+  });
+
+  // เมื่อเอาเมาส์ออกจากปุ่ม
+  el.addEventListener('mouseleave', () => {
+    follower.innerText = '🐱'; // กลับเป็นตัวเดิม
+  });
+});
+    animateFollower();
+  </script>
+</body>
+</html>
